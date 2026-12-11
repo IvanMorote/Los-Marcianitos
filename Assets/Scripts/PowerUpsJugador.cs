@@ -22,7 +22,6 @@ public class PowerUpsJugador : MonoBehaviour
     private float ralentizarRestante;
     private float abanicoRestante;
     private float mensajeRestante;
-
     public bool AbanicoActivo => abanicoRestante > 0f;
 
     void Awake()
@@ -62,7 +61,7 @@ public class PowerUpsJugador : MonoBehaviour
                 break;
 
             case PowerUp.Tipo.CargadoInstantaneo:
-                cargadosRestantes = disparosCargadosInstantaneos; // recoger otro reinicia a 5
+                cargadosRestantes = disparosCargadosInstantaneos; 
                 Avisar("Próximos " + disparosCargadosInstantaneos + " disparos cargados sin carga");
                 break;
 
@@ -85,8 +84,6 @@ public class PowerUpsJugador : MonoBehaviour
         mensaje.text = texto;
         mensajeRestante = duracionMensaje;
     }
-
-    // Lo llama DisparoNave: devuelve true si este disparo cargado sale sin carga
     public bool ConsumirCargadoInstantaneo()
     {
         if (cargadosRestantes <= 0) return false;

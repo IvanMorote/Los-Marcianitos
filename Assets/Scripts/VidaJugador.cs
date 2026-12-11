@@ -6,15 +6,13 @@ public class VidaJugador : MonoBehaviour
 {
     [SerializeField] private int vidasMaximas = 5;
     [SerializeField] private Image barraVida;
-    [SerializeField] private float velocidadBarra = 1f; // fracción de barra por segundo
+    [SerializeField] private float velocidadBarra = 1f; 
     [SerializeField] private string escenaGameOver = "GameOver";
 
     private int vidas;
     private bool muerto;
     private Escudo escudo;
-
     public bool VidaCompleta => vidas >= vidasMaximas;
-
     void Awake()
     {
         GetComponentInChildren<Collider2D>().isTrigger = true;
@@ -32,12 +30,10 @@ public class VidaJugador : MonoBehaviour
             barraVida.fillAmount = 1f;
         }
     }
-
     void Start()
     {
         vidas = vidasMaximas;
     }
-
     void Update()
     {
         if (barraVida == null) return;
@@ -45,12 +41,11 @@ public class VidaJugador : MonoBehaviour
         float objetivo = (float)vidas / vidasMaximas;
         barraVida.fillAmount = Mathf.MoveTowards(barraVida.fillAmount, objetivo, velocidadBarra * Time.deltaTime);
     }
-
     void OnTriggerEnter2D(Collider2D otro)
     {
         if (otro.TryGetComponent(out BalaEnemiga _))
         {
-            Destroy(otro.gameObject); // el escudo también absorbe la bala
+            Destroy(otro.gameObject); 
             RecibirDano(1);
         }
         else if (otro.TryGetComponent(out Enemigo _))
@@ -62,11 +57,10 @@ public class VidaJugador : MonoBehaviour
             RecibirDano(asteroide.Dano);
         }
     }
-
     public void RecibirDano(int cantidad)
     {
         if (muerto) return;
-        if (escudo != null && escudo.Activo) return; // con escudo no hay daño
+        if (escudo != null && escudo.Activo) return; 
 
         vidas = Mathf.Max(vidas - cantidad, 0);
 
@@ -81,6 +75,6 @@ public class VidaJugador : MonoBehaviour
     public void Curar(int cantidad)
     {
         if (muerto) return;
-        vidas = Mathf.Min(vidas + cantidad, vidasMaximas); // la barra sube sola, suavemente
+        vidas = Mathf.Min(vidas + cantidad, vidasMaximas);
     }
 }

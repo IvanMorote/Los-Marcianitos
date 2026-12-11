@@ -6,8 +6,6 @@ public class BalaEnemiga : MonoBehaviour
     [SerializeField] private float vida = 5f;
 
     private Vector2 direccion = Vector2.down;
-
-    // Lo llama el enemigo al crear la bala
     public void Configurar(Vector2 nuevaDireccion)
     {
         direccion = nuevaDireccion.normalized;

@@ -27,7 +27,7 @@ public class SpawnerAsteroides : MonoBehaviour
     void Awake()
     {
         zona = GetComponent<Collider2D>();
-        zona.isTrigger = true; // solo marca la zona, no choca con nada
+        zona.isTrigger = true; 
     }
 
     void Start()
@@ -39,7 +39,6 @@ public class SpawnerAsteroides : MonoBehaviour
     {
         while (true)
         {
-            // El aviso empieza 'duracionAviso' segundos antes, así el asteroide sale a los 5-15 s
             float espera = Random.Range(esperaMin, esperaMax);
             yield return new WaitForSeconds(Mathf.Max(espera - duracionAviso, 0f));
 
@@ -76,8 +75,6 @@ public class SpawnerAsteroides : MonoBehaviour
             yield return new WaitForSeconds(duracionAviso);
             yield break;
         }
-
-        // Misma X que el asteroide. Si el spawn queda fuera de la cámara, el aviso se sube al borde visible
         Vector3 posicionAviso = posicionSpawn;
         if (avisoDentroDePantalla && Camera.main != null)
         {

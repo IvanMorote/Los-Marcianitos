@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class Enemigo : MonoBehaviour
 {
-    // 1 = normal, 0.5 = a la mitad. Lo cambia el power up de ralentizar
     public static float FactorVelocidad = 1f;
 
     [Header("Movimiento")]
@@ -44,7 +43,7 @@ public class Enemigo : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Kinematic;
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
-        if (animator != null) animator.enabled = false; // apagado hasta que muera
+        if (animator != null) animator.enabled = false; 
     }
 
     void Start()
@@ -59,7 +58,6 @@ public class Enemigo : MonoBehaviour
 
         transform.position += Vector3.down * velocidad * FactorVelocidad * Time.deltaTime;
 
-        // También dispara más despacio mientras dura la ralentización
         temporizador -= Time.deltaTime * FactorVelocidad;
         if (temporizador <= 0f)
         {
@@ -74,7 +72,6 @@ public class Enemigo : MonoBehaviour
     {
         for (int i = 0; i < balasPorDisparo; i++)
         {
-            // Reparte las balas de forma simétrica alrededor de "recto hacia abajo"
             float angulo = (i - (balasPorDisparo - 1) / 2f) * anguloEntreBalas;
             Quaternion giro = Quaternion.Euler(0f, 0f, angulo);
 
@@ -102,7 +99,7 @@ public class Enemigo : MonoBehaviour
     void SoltarPowerUp()
     {
         if (powerUpPrefab == null) return;
-        if (Random.value >= probabilidadDrop) return; // 5% de probabilidad
+        if (Random.value >= probabilidadDrop) return;
 
         Instantiate(powerUpPrefab, transform.position, powerUpPrefab.transform.rotation);
     }
@@ -116,7 +113,7 @@ public class Enemigo : MonoBehaviour
         {
             animator.enabled = true;
             animator.Play(estadoMuerte, 0, 0f);
-            yield return null; // espera un frame para leer la duración real del estado
+            yield return null; 
             yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
         }
 

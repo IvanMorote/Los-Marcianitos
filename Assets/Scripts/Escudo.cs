@@ -50,15 +50,12 @@ public class Escudo : MonoBehaviour
     void Desactivar()
     {
         Activo = false;
-        recargaRestante = recarga; // la recarga empieza cuando se apaga
+        recargaRestante = recarga; 
         if (spriteEscudo != null) spriteEscudo.SetActive(false);
     }
-
     void ActualizarIndicador()
     {
         if (indicador == null) return;
-
-        // Vacío mientras el escudo está activo, y se va llenando durante la recarga
         indicador.fillAmount = Activo ? 0f : 1f - (recargaRestante / recarga);
     }
 }

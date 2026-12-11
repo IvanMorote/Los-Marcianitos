@@ -11,25 +11,20 @@ public class Bala : MonoBehaviour
 
     public int Dano => dano;
     public bool DestruirAlImpactar => destruirAlImpactar;
-
-    // Lo llama DisparoNave para las balas del abanico
     public void Configurar(Vector2 nuevaDireccion)
     {
         direccion = nuevaDireccion.normalized;
     }
 
-    // Lo llama DisparoNave al crear el disparo cargado
     public void ConfigurarCargada()
     {
         dano = 999;
-        destruirAlImpactar = false; // atraviesa al enemigo
+        destruirAlImpactar = false; 
     }
-
     void Start()
     {
         Destroy(gameObject, vida);
     }
-
     void Update()
     {
         transform.position += (Vector3)(direccion * velocidad * Time.deltaTime);

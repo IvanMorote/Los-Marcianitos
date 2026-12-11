@@ -34,11 +34,9 @@ public class DisparoNave : MonoBehaviour
         if (powerUps == null)
             Debug.LogError("DisparoNave: no encuentra el script PowerUpsJugador. Añádelo a la Nave.", this);
 
-        // Si la nave no tiene AudioSource, se crea uno
         if (!TryGetComponent(out audioSource)) audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
     }
-
     void Update()
     {
         Mouse raton = Mouse.current;
@@ -50,7 +48,6 @@ public class DisparoNave : MonoBehaviour
         }
         else if (raton.rightButton.wasPressedThisFrame)
         {
-            // Con el power up, el disparo cargado sale al instante
             if (powerUps != null && powerUps.ConsumirCargadoInstantaneo()) DispararCargadoInstantaneo();
             else EmpezarCarga();
         }
@@ -71,7 +68,7 @@ public class DisparoNave : MonoBehaviour
 
         for (int i = 0; i < cantidad; i++)
         {
-            // Reparte las balas de forma simétrica alrededor de "recto hacia arriba"
+            
             float angulo = (i - (cantidad - 1) / 2f) * anguloAbanico;
             Quaternion giro = Quaternion.Euler(0f, 0f, angulo);
 
@@ -79,7 +76,7 @@ public class DisparoNave : MonoBehaviour
             bala.GetComponent<Bala>().Configurar(giro * Vector2.up);
         }
 
-        Sonar(sonidoNormal, volumenNormal); // una sola vez, aunque salgan 3 balas
+        Sonar(sonidoNormal, volumenNormal); 
     }
 
     void DispararCargadoInstantaneo()
@@ -96,7 +93,7 @@ public class DisparoNave : MonoBehaviour
         cargaActual = Instantiate(balaCargada, puntoDisparo.position, balaCargada.transform.rotation);
         cargaActual.transform.localScale = Vector3.zero;
         cargaActual.GetComponent<Bala>().ConfigurarCargada();
-        Activar(cargaActual, false); // quieta y sin colisión mientras se forma
+        Activar(cargaActual, false); 
     }
 
     void ActualizarCarga(Mouse raton)
@@ -113,7 +110,7 @@ public class DisparoNave : MonoBehaviour
 
         if (carga >= tiempoCarga)
         {
-            Activar(cargaActual, true); // sale disparada
+            Activar(cargaActual, true); 
             Sonar(sonidoCargado, volumenCargado);
             cargaActual = null;
         }
